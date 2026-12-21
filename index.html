@@ -148,6 +148,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .marquee::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.mq-label{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
 .mq-track{display:flex;width:max-content;will-change:transform}
 .mq-item{display:flex;align-items:center;gap:48px;padding-right:48px;font-size:clamp(28px,4vw,52px);white-space:nowrap;font-weight:500;letter-spacing:-.03em;color:rgba(244,241,234,.9)}
 .mq-item:nth-child(even){font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.45)}
@@ -210,9 +211,10 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 .pill:hover{background:#fff;color:#000}
 .reel-bot{position:absolute;left:0;right:0;bottom:0;z-index:20;height:120px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);pointer-events:none}
 .reel-bot .pill{font-size:13px;padding:10px 20px;display:flex;align-items:center;gap:8px}
-.reel-meta{width:100%;max-width:340px;margin-top:22px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px;border-top:1px solid var(--line);padding-top:16px}
+.reel-meta{width:100%;max-width:340px;margin-top:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 4px;border-top:1px solid var(--line);padding-top:16px}
 .reel-meta h3{font-size:18px;font-weight:500;letter-spacing:-.02em}
 .reel-meta .idx{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-size:18px;margin-right:10px}
+.credit{display:inline-block;margin:6px 0 0 30px;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.8}
 .views{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap}
 
 /* ---------- process ---------- */
@@ -286,7 +288,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
     <div class="hud br">16:9 → 9:16</div>
   </div>
   <div class="hero-content">
-    <p class="eyebrow fade" style="--d:200ms">Video Editor — Luxury Brands</p>
+    <p class="eyebrow fade" style="--d:200ms">Video Editor — Luxury Content</p>
     <h1 class="split" id="heroTitle" style="--d:300ms">Jay Pratap<br><em>Sikarwar.</em></h1>
     <p class="hero-sub fade" style="--d:900ms">Premium post-production. Engineered for luxury brands.</p>
     <div class="hero-cta fade" style="--d:1100ms">
@@ -297,11 +299,11 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
   <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
 </header>
 
-<section class="marquee" aria-label="Brands I've worked with"><div class="mq-track" id="mq"></div></section>
+<section class="marquee" aria-label="Brands featured in my edits"><p class="mq-label">Brands featured in my edits</p><div class="mq-track" id="mq"></div></section>
 
 <section class="wrap stats" aria-label="Highlights">
-  <div class="stat fade"><b><span data-count id="statViews">0</span><sup id="statViewsUnit">M+</sup></b><span>Views generated for clients</span></div>
-  <div class="stat fade" style="--d:120ms"><b><span data-count id="statBrands">0</span><sup>+</sup></b><span>Luxury brands edited for</span></div>
+  <div class="stat fade"><b><span data-count id="statViews">0</span><sup id="statViewsUnit">M+</sup></b><span>Views on reels I edited</span></div>
+  <div class="stat fade" style="--d:120ms"><b><span data-count id="statBrands">0</span><sup>+</sup></b><span>Brands featured</span></div>
   <div class="stat fade" style="--d:240ms"><b><span data-count id="statReels">0</span></b><span>Featured reels below</span></div>
 </section>
 
@@ -309,7 +311,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="split">Selected <em>Works</em> <span class="count-tag" id="reelCount"></span></h2>
-      <p class="fade">A showcase of high-performing luxury content: watches, timepieces and premium lifestyle brands.</p>
+      <p class="fade">Reels I edited for luxury watch &amp; lifestyle brands while working with an agency.</p>
     </div>
     <div class="grid" id="reel-grid"></div>
   </div>
@@ -333,7 +335,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 <section id="contact">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
-    <p class="eyebrow fade">Available for freelance &amp; brand partnerships</p>
+    <p class="eyebrow fade">Open to freelance projects</p>
     <h2 class="big split">Let's make something <em>timeless.</em></h2>
     <div class="contact-btns fade">
       <a href="mailto:jaypratapsinghsikarwar564@gmail.com" class="btn btn-primary magnetic" data-cursor="Mail">Email me <span class="arr">→</span></a>
@@ -346,7 +348,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
   <div class="foot">
     <span>&copy; <span id="year"></span> Jay Pratap Sikarwar. All rights reserved.</span>
     <span id="localTime"></span>
-    <a href="#top" data-cursor="Top">Back to top ↑</a>
+    <span style="display:flex;gap:24px"><a href="classic/" data-cursor="Classic">Classic version</a><a href="#top" data-cursor="Top">Back to top ↑</a></span>
   </div>
 </section>
 
@@ -396,7 +398,7 @@ $('#reel-grid').innerHTML = reels.map((r, i) => {
       </div>
     </div>
     <div class="reel-meta">
-      <h3><span class="idx">${pad(i + 1)}</span>${r.brand}</h3>
+      <div><h3><span class="idx">${pad(i + 1)}</span>${r.brand}</h3><span class="credit">Edited by J.P.S.</span></div>
       <span class="views">${eye} ${r.views}</span>
     </div>
   </article>`;

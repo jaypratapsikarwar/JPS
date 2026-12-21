@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Pratap Sikarwar | Premium Video Editing</title>
+<meta name="description" content="Jay Pratap Sikarwar, video editor for luxury brands. Reels, ads and premium post-production.">
+<meta property="og:title" content="Jay Pratap Sikarwar | Premium Video Editing">
+<meta property="og:description" content="Premium post-production, engineered for luxury brands.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { apple: { bg:'#fbfbfd', text:'#1d1d1f', gray:'#86868b', lightGray:'#f5f5f7', border:'#d2d2d7' } },
+  boxShadow: { apple:'0 4px 24px rgba(0,0,0,0.06)' }
+}}}
+</script>
+<style>
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:#fbfbfd; color:#1d1d1f; -webkit-font-smoothing:antialiased; letter-spacing:-0.015em; }
+h1,h2,h3 { letter-spacing:-0.03em; }
+.reveal { opacity:0; transform:translateY(32px); transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+.reveal.active { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+
+/* Reel media. If any Instagram UI still shows, tune these two numbers. */
+.reel-media { --crop-top:58px; --crop-bottom:220px; position:absolute; inset:0; background:#000; }
+.reel-media iframe { position:absolute; left:0; width:100%; border:0; background:#000;
+  top:calc(var(--crop-top) * -1); height:calc(100% + var(--crop-top) + var(--crop-bottom)); }
+.reel-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; cursor:pointer; }
+</style>
+</head>
+<body class="selection:bg-black selection:text-white">
+
+<nav class="fixed w-full top-0 z-50 bg-white/70 backdrop-blur-md border-b border-black/5">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="#top" class="text-sm font-semibold">J.P.S.</a>
+    <div class="flex gap-6 text-sm font-medium">
+      <a href="#works" class="hover:text-apple-gray transition-colors">Works</a>
+      <a href="#contact" class="hover:text-apple-gray transition-colors">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-16">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="reveal text-xs md:text-sm font-semibold tracking-widest text-apple-gray uppercase mb-4">Portfolio</h2>
+    <h1 class="reveal text-5xl md:text-7xl lg:text-[5.5rem] font-bold mb-6 leading-[1.05]" style="transition-delay:100ms">Jay Pratap Sikarwar.</h1>
+    <p class="reveal text-xl md:text-2xl text-apple-gray max-w-2xl mx-auto leading-relaxed" style="transition-delay:200ms">Premium post-production.<br class="hidden md:block"> Engineered for luxury brands.</p>
+    <div class="reveal mt-12" style="transition-delay:300ms">
+      <a href="#works" class="inline-block bg-apple-text hover:bg-black text-white px-8 py-3.5 rounded-full text-sm font-medium transition-colors shadow-md">View selected works</a>
+    </div>
+  </div>
+</header>
+
+<section id="works" class="py-32 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal mb-20 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Selected Works.</h2>
+      <p class="text-apple-gray text-xl">Reels I edited for luxury watch &amp; lifestyle brands while working with an agency.</p>
+    </div>
+    <div id="reel-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto"></div>
+  </div>
+</section>
+
+<section id="contact" class="py-32 px-6 bg-white border-t border-apple-border/40">
+  <div class="max-w-5xl mx-auto text-center reveal">
+    <h2 class="text-4xl md:text-5xl font-bold mb-6">Connect.</h2>
+    <p class="text-apple-gray text-xl mb-16 max-w-2xl mx-auto">Open to freelance projects.</p>
+    <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-20">
+      <a href="mailto:jaypratapsinghsikarwar564@gmail.com" class="w-full md:w-auto px-8 py-4 bg-apple-lightGray rounded-full font-semibold hover:bg-black hover:text-white transition-colors">Email me</a>
+      <a href="https://wa.me/917999152081" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-8 py-4 bg-apple-lightGray rounded-full font-semibold hover:bg-[#25D366] hover:text-white transition-colors">WhatsApp</a>
+      <a href="https://www.instagram.com/jay_pratap_sikarwar_/" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-8 py-4 bg-apple-lightGray rounded-full font-semibold hover:bg-gradient-to-r hover:from-[#833ab4] hover:via-[#fd1d1d] hover:to-[#fcb045] hover:text-white transition-colors">Instagram</a>
+    </div>
+    <div class="text-sm text-apple-gray border-t border-apple-border/40 pt-8">&copy; <span id="year"></span> Jay Pratap Sikarwar. All rights reserved. · <a href="../" class="underline hover:text-apple-text">New version</a></div>
+  </div>
+</section>
+
+<script>
+/* Edit your reels here. To use your own clean video file instead of the Instagram embed,
+   add  video: 'reels/reel1.mp4'  (and optionally poster: 'reels/reel1.jpg'). */
+const reels = [
+  { id:'DbtEvulBWW7', brand:'Happily Ever Time Pieces', handle:'happilyever...', initials:'HE', profile:'https://www.instagram.com/happilyevertimepieces/', views:'420k+' },
+  { id:'Dd7DgfIBwab', brand:'Happily Ever Time Pieces', handle:'happilyever...', initials:'HE', profile:'https://www.instagram.com/happilyevertimepieces/', views:'180k+' },
+  { id:'DeM4C8zxwBY', brand:'The Apex Collection', handle:'the.apex.co', initials:'AC', profile:'https://www.instagram.com/the.apex.co/', views:'94.2k+' },
+  { id:'DcxWseKkyYP', brand:'Blackwater Luxury', handle:'blackwaterluxury', initials:'BL', profile:'https://www.instagram.com/blackwaterluxury/', views:'38.7k' },
+  { id:'DdrmIVqJU8J', brand:'The Apex Collection', handle:'the.apex.co', initials:'AC', profile:'https://www.instagram.com/the.apex.co/', views:'110k+' },
+  { id:'Db_LBWJtFfX', brand:'Bo Knows Luxury', handle:'boknowsluxury', initials:'BK', profile:'https://www.instagram.com/boknowsluxury/', views:'51.2k+' },
+  { id:'DcweVmkgJQY', brand:'The Art of Time', handle:'theartoftimehq', initials:'AT', profile:'https://www.instagram.com/theartoftimehq/', views:'11.2k+' },
+  { id:'DcrOjmMsSo7', brand:'Bearhaus & Co', handle:'bearhausandco', initials:'BC', profile:'https://www.instagram.com/bearhausandco/', views:'40.1k+' },
+  { id:'DdJrg0xzPwS', brand:'Wolfridge Watch', handle:'wolfridge_...', initials:'WW', profile:'https://www.instagram.com/wolfridge_watch/', views:'158k+', color:'#3e4835' }
+];
+
+const eye = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
+const ext = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
+
+document.getElementById('reel-grid').innerHTML = reels.map((r, i) => {
+  const url = `https://www.instagram.com/reel/${r.id}/`;
+  const media = r.video
+    ? `<video src="${r.video}" ${r.poster ? `poster="${r.poster}"` : ''} muted loop playsinline preload="metadata" onclick="this.paused ? this.play() : this.pause()"></video>`
+    : `<iframe src="${url}embed/" loading="lazy" scrolling="no" allowfullscreen title="${r.brand} reel"></iframe>`;
+  return `
+  <div class="reveal flex flex-col items-center" style="transition-delay:${i * 100}ms">
+    <div class="relative w-full max-w-[320px] aspect-[9/16] bg-black rounded-[32px] overflow-hidden shadow-apple hover:shadow-2xl hover:-translate-y-3 transition-all duration-300 border-[6px] border-white">
+      <div class="reel-media">${media}</div>
+      <div class="absolute top-0 left-0 w-full px-4 pt-4 pb-8 flex items-center justify-between z-20 bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center border border-white/20" style="background:${r.color || '#fff'}">
+            <span class="text-[10px] font-bold" style="color:${r.color ? '#fff' : '#000'}">${r.initials}</span>
+          </div>
+          <span class="text-white text-sm font-semibold drop-shadow-md">${r.handle}</span>
+        </div>
+        <a href="${r.profile}" target="_blank" rel="noopener noreferrer" class="pointer-events-auto px-4 py-1.5 bg-white/20 hover:bg-white text-white hover:text-black backdrop-blur-md rounded-full text-xs font-bold transition-colors border border-white/30">View profile</a>
+      </div>
+      <div class="absolute bottom-0 left-0 w-full h-28 bg-gradient-to-t from-black/70 to-transparent z-20 pointer-events-none"></div>
+      <div class="absolute bottom-6 left-0 w-full flex justify-center z-30 pointer-events-none">
+        <a href="${url}" target="_blank" rel="noopener noreferrer" class="pointer-events-auto px-6 py-2.5 bg-white/25 hover:bg-white text-white hover:text-black backdrop-blur-xl rounded-full text-sm font-semibold transition-colors border border-white/30 flex items-center gap-2">${ext} View on Instagram</a>
+      </div>
+    </div>
+    <div class="mt-6 text-center">
+      <h3 class="text-xl font-semibold">${r.brand}</h3>
+      <p class="text-xs font-semibold tracking-widest uppercase text-apple-gray mt-1">Edited by J.P.S.</p>
+      <p class="text-sm text-apple-gray mt-2 flex items-center justify-center gap-1.5 font-medium">${eye} ${r.views} views</p>
+    </div>
+  </div>`;
+}).join('');
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -5% 0px', threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
