@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Manage reels</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#141416;--card2:#1b1b1e;--text:#f4f1ea;--muted:#8d8b86;--line:rgba(255,255,255,.1);--gold:#d6b680;--red:#f87171;--green:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:24px 16px 140px}
+a{color:var(--gold)}
+.wrap{max-width:760px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px}.logo i{color:var(--gold);font-style:normal}
+h1{font-size:30px;font-weight:600;letter-spacing:-.03em;margin-bottom:6px}
+h1 em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--gold)}
+h2{font-size:18px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sub{color:var(--muted);margin-bottom:28px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:16px 0 7px}
+label:first-of-type{margin-top:0}
+input,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;outline:none;transition:border-color .2s}
+input:focus,select:focus{border-color:var(--gold)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;min-height:1em}
+.hint.ok{color:var(--green)}.hint.bad{color:var(--red)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:13px 22px;font-weight:600;font-size:15px;transition:opacity .2s,transform .2s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--gold);color:#0a0a0b}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.small{padding:8px 14px;font-size:13px}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--text);font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.preview{margin-top:16px;display:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;max-width:340px}
+.preview iframe{width:100%;height:520px;border:0;display:block}
+ol{list-style:none}
+.item{display:grid;grid-template-columns:34px 1fr 110px auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.n{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold);font-size:18px}
+.b{font-weight:600;font-size:15px}.h{font-size:12px;color:var(--muted);margin-top:2px;word-break:break-all}
+.item input{padding:9px 10px;font-size:14px}
+.acts{display:flex;gap:6px}
+.icon{width:34px;height:34px;padding:0;border-radius:10px;background:var(--card2);color:var(--text);border:1px solid var(--line);font-size:14px}
+.icon.del:hover{background:var(--red);color:#000}
+@media(max-width:560px){.item{grid-template-columns:28px 1fr;}.item input{grid-column:2}.acts{grid-column:2}}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px;background:rgba(20,20,22,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:10}
+.bar.show{transform:none}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.msg{padding:14px 16px;border-radius:14px;margin-bottom:20px;font-size:14px;line-height:1.5;display:none}
+.msg.show{display:block}.msg.ok{background:rgba(74,222,128,.12);color:var(--green)}.msg.bad{background:rgba(248,113,113,.12);color:var(--red)}
+.steps{color:var(--muted);font-size:14px;line-height:1.7;padding-left:20px;margin:6px 0 18px}
+.steps b{color:var(--text)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./" class="logo" style="color:inherit;text-decoration:none">J<i>.</i>P<i>.</i>S<i>.</i></a>
+    <div style="display:flex;gap:8px">
+      <a href="./" target="_blank"><button class="ghost small">View site ↗</button></a>
+      <button class="ghost small hidden" id="logout">Log out</button>
+    </div>
+  </header>
+
+  <h1>Manage <em>reels</em></h1>
+  <p class="sub">Add a new video to your portfolio in a few seconds. Brand initials, profile link, numbering, the brand strip and the total views update by themselves.</p>
+
+  <div class="msg" id="msg"></div>
+
+  <!-- LOGIN -->
+  <section class="card" id="login">
+    <h2>🔒 Unlock admin</h2>
+    <p class="sub" style="margin-bottom:10px">Only someone with your GitHub key can save changes. You only do this once on each device.</p>
+    <ol class="steps" style="list-style:decimal">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a></li>
+      <li>Name: <b>Portfolio admin</b>, Expiration: <b>1 year</b> (or longer)</li>
+      <li>Repository access: <b>Only select repositories → JPS</b></li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+      <li>Click <b>Generate token</b>, copy it and paste it below</li>
+    </ol>
+    <label for="token">GitHub key</label>
+    <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div class="hint" id="tokenHint">Saved only in this browser. Never share it.</div>
+    <button class="primary" id="unlock" style="margin-top:16px">Unlock</button>
+  </section>
+
+  <!-- ADD -->
+  <section class="card hidden" id="addCard">
+    <h2>➕ Add a new reel</h2>
+    <label for="link">Instagram reel link</label>
+    <input id="link" placeholder="https://www.instagram.com/reel/..." inputmode="url" autocomplete="off">
+    <div class="hint" id="linkHint">Paste the link from Instagram → Share → Copy link.</div>
+    <div class="preview" id="preview"><iframe id="previewFrame" title="Reel preview" scrolling="no"></iframe></div>
+    <div class="hint" id="previewHint"></div>
+
+    <label for="brandSel">Brand</label>
+    <select id="brandSel"></select>
+    <div id="newBrand" class="hidden">
+      <div class="row" style="margin-top:12px">
+        <div><label for="handle" style="margin-top:0">Brand's Instagram username</label><input id="handle" placeholder="@brandname" autocomplete="off"></div>
+        <div><label for="brandName" style="margin-top:0">Brand name</label><input id="brandName" placeholder="Filled in from the username" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <label for="views">Views</label>
+    <input id="views" placeholder="e.g. 250000 or 250k" autocomplete="off">
+    <div class="hint" id="viewsHint">Type the number from Instagram. It's formatted for you.</div>
+
+    <label class="check"><input type="checkbox" id="top" checked> Show it first on the website</label>
+    <button class="primary" id="add" style="margin-top:18px">Add to list</button>
+  </section>
+
+  <!-- LIST -->
+  <section class="card hidden" id="listCard">
+    <h2>🎬 Your reels <span class="hint" id="countHint" style="margin:0"></span></h2>
+    <p class="hint" style="margin:-8px 0 12px">Update views any time, reorder with the arrows, or remove a reel. Then press Publish.</p>
+    <ol id="list"></ol>
+  </section>
+</div>
+
+<div class="bar" id="bar"><div class="in">
+  <span id="barText">Unsaved changes</span>
+  <button class="primary" id="publish">Publish to website</button>
+</div></div>
+
+<script>
+const OWNER = 'jaypratapsikarwar', REPO = 'JPS', FILE = 'reels.json', BRANCH = 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const KEY = 'jps_admin_token';
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem(KEY) || '', reels = [], sha = null, dirty = false;
+
+const msg = (text, ok = true) => { const m = $('msg'); m.textContent = text; m.className = 'msg show ' + (ok ? 'ok' : 'bad'); m.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+const gh = (path, opts = {}) => fetch(API + path, { ...opts, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', ...(opts.headers || {}) } });
+const decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const encode = str => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+
+/* ---------- automatic helpers ---------- */
+const reelId = url => (String(url).match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/i) || [])[1] || null;
+const cleanHandle = v => { v = String(v).trim(); const m = v.match(/instagram\.com\/([\w.]+)/i); if (m) v = m[1]; return v.replace(/^@/, '').replace(/\/.*$/, '').toLowerCase(); };
+const guessName = h => h.split(/[._]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+function fmtViews(v) {
+  v = String(v).trim().replace(/\s+/g, '');
+  if (!v) return '';
+  if (/^\d[\d,]*$/.test(v)) {
+    const n = +v.replace(/,/g, '');
+    if (n >= 1e6) return (Math.floor(n / 1e5) / 10) + 'M+';
+    if (n >= 1e3) { const k = n / 1e3; return (k >= 100 ? Math.floor(k) : Math.floor(k * 10) / 10) + 'k+'; }
+    return String(n);
+  }
+  const m = v.match(/^([\d.]+)([km])\+?$/i);
+  if (m) return m[1] + (m[2].toLowerCase() === 'k' ? 'k' : 'M') + '+';
+  return v;
+}
+
+/* ---------- login ---------- */
+async function unlock() {
+  $('unlock').disabled = true; $('tokenHint').className = 'hint'; $('tokenHint').textContent = 'Checking…';
+  try {
+    const r = await gh('');
+    const j = await r.json();
+    if (!r.ok || !j.permissions || !j.permissions.push) throw new Error('This key cannot edit the JPS repository. Check the steps above (Contents: Read and write).');
+    localStorage.setItem(KEY, token);
+    await loadList();
+    $('login').classList.add('hidden'); $('addCard').classList.remove('hidden'); $('listCard').classList.remove('hidden'); $('logout').classList.remove('hidden');
+  } catch (e) {
+    localStorage.removeItem(KEY);
+    $('login').classList.remove('hidden');
+    $('tokenHint').className = 'hint bad'; $('tokenHint').textContent = e.message;
+  }
+  $('unlock').disabled = false;
+}
+$('unlock').onclick = () => { token = $('token').value.trim(); if (token) unlock(); };
+$('token').onkeydown = e => { if (e.key === 'Enter') $('unlock').click(); };
+$('logout').onclick = () => { localStorage.removeItem(KEY); location.reload(); };
+
+/* ---------- load + render ---------- */
+async function loadList() {
+  const r = await gh(`/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`);
+  if (!r.ok) throw new Error('Could not read reels.json from GitHub.');
+  const j = await r.json();
+  sha = j.sha; reels = JSON.parse(decode(j.content));
+  setDirty(false); render();
+}
+
+function brands() {
+  const map = new Map();
+  reels.forEach(r => { if (!map.has(r.handle)) map.set(r.handle, r); });
+  return [...map.values()];
+}
+
+function render() {
+  const sel = $('brandSel'), keep = sel.value;
+  sel.innerHTML = '';
+  brands().forEach(b => sel.add(new Option(`${b.brand}  (@${b.handle})`, b.handle)));
+  sel.add(new Option('➕ New brand…', '__new'));
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+  $('newBrand').classList.toggle('hidden', sel.value !== '__new');
+
+  $('countHint').textContent = `${reels.length} reels`;
+  const list = $('list'); list.innerHTML = '';
+  reels.forEach((r, i) => {
+    const li = document.createElement('li'); li.className = 'item';
+    li.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span>
+      <div><div class="b"></div><div class="h"></div></div>
+      <input aria-label="Views">
+      <div class="acts"><button class="icon" data-a="up" title="Move up">↑</button><button class="icon" data-a="down" title="Move down">↓</button><button class="icon del" data-a="del" title="Remove">✕</button></div>`;
+    li.querySelector('.b').textContent = r.brand;
+    const h = li.querySelector('.h'); h.innerHTML = '';
+    const a = document.createElement('a'); a.href = `https://www.instagram.com/reel/${r.id}/`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `@${r.handle} · open reel ↗`; h.appendChild(a);
+    const inp = li.querySelector('input'); inp.value = r.views;
+    inp.onchange = () => { r.views = fmtViews(inp.value); inp.value = r.views; setDirty(true); };
+    li.querySelector('[data-a=up]').disabled = i === 0;
+    li.querySelector('[data-a=down]').disabled = i === reels.length - 1;
+    li.querySelectorAll('[data-a]').forEach(btn => btn.onclick = () => {
+      const a = btn.dataset.a;
+      if (a === 'del') { if (!confirm(`Remove ${r.brand} reel #${i + 1}?`)) return; reels.splice(i, 1); }
+      else { const j = a === 'up' ? i - 1 : i + 1; [reels[i], reels[j]] = [reels[j], reels[i]]; }
+      setDirty(true); render();
+    });
+    list.appendChild(li);
+  });
+}
+
+function setDirty(d) {
+  dirty = d; $('bar').classList.toggle('show', d);
+  $('barText').textContent = 'Unsaved changes'; $('publish').disabled = false;
+}
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- add form ---------- */
+$('link').oninput = () => {
+  const id = reelId($('link').value), hint = $('linkHint');
+  if (!$('link').value.trim()) { hint.className = 'hint'; hint.textContent = 'Paste the link from Instagram → Share → Copy link.'; $('preview').style.display = 'none'; $('previewHint').textContent = ''; return; }
+  if (!id) { hint.className = 'hint bad'; hint.textContent = 'That does not look like an Instagram reel link.'; $('preview').style.display = 'none'; return; }
+  if (reels.some(r => r.id === id)) { hint.className = 'hint bad'; hint.textContent = 'This reel is already in your list.'; }
+  else { hint.className = 'hint ok'; hint.textContent = `✓ Reel found (${id})`; }
+  const src = `https://www.instagram.com/reel/${id}/embed/`;
+  if ($('previewFrame').src !== src) $('previewFrame').src = src;
+  $('preview').style.display = 'block';
+  $('previewHint').textContent = 'Check the account name at the top of the preview, then pick that brand below.';
+};
+$('brandSel').onchange = () => $('newBrand').classList.toggle('hidden', $('brandSel').value !== '__new');
+let nameTouched = false;
+$('brandName').oninput = () => nameTouched = true;
+$('handle').oninput = () => { if (!nameTouched) $('brandName').value = guessName(cleanHandle($('handle').value)); };
+$('views').oninput = () => { const f = fmtViews($('views').value); $('viewsHint').className = 'hint' + (f ? ' ok' : ''); $('viewsHint').textContent = f ? `Will show as: ${f} views` : 'Type the number from Instagram. It\'s formatted for you.'; };
+
+$('add').onclick = () => {
+  const id = reelId($('link').value);
+  if (!id) return msg('Please paste a valid Instagram reel link.', false);
+  if (reels.some(r => r.id === id)) return msg('This reel is already in your list.', false);
+  let handle, brand, color;
+  if ($('brandSel').value === '__new') {
+    handle = cleanHandle($('handle').value); brand = $('brandName').value.trim() || guessName(handle);
+    if (!/^[\w.]+$/.test(handle)) return msg('Please type the brand\'s Instagram username.', false);
+  } else {
+    const b = brands().find(b => b.handle === $('brandSel').value); handle = b.handle; brand = b.brand; color = b.color;
+  }
+  const views = fmtViews($('views').value);
+  if (!views) return msg('Please type the views.', false);
+  const entry = { id, brand, handle, views }; if (color) entry.color = color;
+  $('top').checked ? reels.unshift(entry) : reels.push(entry);
+  ['link', 'views', 'handle', 'brandName'].forEach(k => $(k).value = ''); nameTouched = false;
+  $('link').oninput(); $('views').oninput();
+  setDirty(true); render();
+  $('brandSel').value = handle; $('newBrand').classList.add('hidden');
+  msg(`Added ${brand}. Press "Publish to website" to make it live.`);
+};
+
+/* ---------- publish ---------- */
+$('publish').onclick = async () => {
+  $('publish').disabled = true; $('barText').textContent = 'Publishing…';
+  try {
+    const r = await gh(`/contents/${FILE}`, { method: 'PUT', body: JSON.stringify({
+      message: 'Update reels from admin page', content: encode(JSON.stringify(reels, null, 2) + '\n'), sha, branch: BRANCH }) });
+    const j = await r.json();
+    if (r.status === 409 || r.status === 422) throw new Error('The list was changed somewhere else. Reload this page and try again.');
+    if (!r.ok) throw new Error(j.message || 'GitHub refused the change.');
+    sha = j.content.sha; setDirty(false);
+    msg('✓ Published! Your website updates in about 1–2 minutes.');
+  } catch (e) {
+    $('publish').disabled = false; $('barText').textContent = 'Not published';
+    msg(e.message, false);
+  }
+};
+
+if (token) unlock();
+</script>
+</body>
+</html>
