@@ -229,6 +229,26 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 .step p{color:var(--muted);line-height:1.65;font-size:16px;max-width:460px}
 @media(max-width:720px){.step{grid-template-columns:1fr;gap:10px;padding:32px 4px}}
 
+/* ---------- agency ---------- */
+#agency{padding:0 0 40px;background:var(--bg2)}
+.agency-card{position:relative;display:flex;align-items:center;gap:28px;padding:32px 36px;border:1px solid var(--line);border-radius:28px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(120deg,rgba(214,182,128,.08),transparent 55%);transition:border-color .5s,transform .6s var(--ease)}
+.agency-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--ax,80%) 50%,rgba(214,182,128,.16),transparent 60%);opacity:0;transition:opacity .5s}
+.agency-card:hover{border-color:rgba(214,182,128,.45)}
+.agency-card:hover::before{opacity:1}
+.ag-logo{flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0b;font-family:'Instrument Serif',serif;font-size:34px;box-shadow:0 0 0 6px rgba(214,182,128,.1);transition:transform .8s var(--ease)}
+.ag-logo img{width:100%;height:100%;object-fit:cover}
+.agency-card:hover .ag-logo{transform:rotate(-12deg) scale(1.06)}
+.ag-text{flex:1}
+.ag-text h3{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.04em;margin:8px 0 6px}
+.ag-sub{color:var(--muted);font-size:15px}
+.ag-cta{font-size:14px;font-weight:500;color:var(--gold);white-space:nowrap}
+.ag-cta .arr{display:inline-block;transition:transform .5s var(--ease)}
+.agency-card:hover .ag-cta .arr{transform:translate(3px,-3px)}
+.ag-link{color:var(--gold);border-bottom:1px solid rgba(214,182,128,.4)}
+@media(max-width:720px){.agency-card{flex-direction:column;align-items:flex-start;gap:18px;padding:28px}}
+
 /* ---------- contact ---------- */
 #contact{position:relative;padding:160px 0 0;text-align:center;overflow:hidden}
 #contact .glow{position:absolute;left:50%;top:30%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(214,182,128,.16),transparent 60%);pointer-events:none}
@@ -311,7 +331,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="split">Selected <em>Works</em> <span class="count-tag" id="reelCount"></span></h2>
-      <p class="fade">Reels I edited for luxury watch &amp; lifestyle brands while working with an agency.</p>
+      <p class="fade">Reels I edited for luxury watch &amp; lifestyle brands while working with <a href="https://www.instagram.com/minaanjamedia/" target="_blank" rel="noopener noreferrer" class="ag-link" data-cursor="Agency">Minaanja Media</a>.</p>
     </div>
     <div class="grid" id="reel-grid"></div>
   </div>
@@ -329,6 +349,22 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
       <div class="step fade"><span class="n">03</span><h3>Polish</h3><p>Colour, sound design, typography and motion that feel unmistakably premium.</p></div>
       <div class="step fade"><span class="n">04</span><h3>Delivery</h3><p>Platform-ready exports for Reels, TikTok and ads, with quick revision rounds.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="agency">
+  <div class="wrap">
+    <a href="https://www.instagram.com/minaanjamedia/" target="_blank" rel="noopener noreferrer" class="agency-card fade" data-cursor="Visit">
+      <!-- To use the real logo: put the file in this folder as agency-logo.png and replace the <span>MM</span> below with
+           <img src="agency-logo.png" alt="Minaanja Media logo"> -->
+      <div class="ag-logo"><span>MM</span></div>
+      <div class="ag-text">
+        <p class="eyebrow">Currently working with</p>
+        <h3>Minaanja Media</h3>
+        <p class="ag-sub">Video editor · Luxury watch &amp; lifestyle reels</p>
+      </div>
+      <span class="ag-cta">@minaanjamedia <span class="arr">↗</span></span>
+    </a>
   </div>
 </section>
 
@@ -553,6 +589,9 @@ if (finePointer && !reduce) {
     });
     el.addEventListener('mouseleave', () => { el.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1),color .5s'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 600); });
   });
+
+  const ag = $('.agency-card');
+  ag.addEventListener('mousemove', e => { const b = ag.getBoundingClientRect(); ag.style.setProperty('--ax', `${e.clientX - b.left}px`); });
 
   // 3D tilt + glare on reel cards
   $$('.reel').forEach(reel => {
