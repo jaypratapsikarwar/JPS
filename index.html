@@ -81,7 +81,8 @@ nav.hide{transform:translateY(-100%)}
 .avail{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:rgba(244,241,234,.8)}
 .pulse{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-@media(max-width:720px){.nav-links{display:none}}
+@media(max-width:720px){.avail{display:none}.nav-links{gap:20px;font-size:13px}.nav-in{padding:16px 20px}}
+@media(max-width:340px){.nav-links{gap:14px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 24px 100px}
@@ -96,19 +97,6 @@ nav.hide{transform:translateY(-100%)}
 .spot{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(214,182,128,.10),transparent 60%);transition:background .2s}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,var(--bg));z-index:1;pointer-events:none}
 
-.vf{position:absolute;inset:88px 28px 28px;z-index:2;pointer-events:none}
-.vf i{position:absolute;width:28px;height:28px;border-color:rgba(244,241,234,.35);border-style:solid;opacity:0;transition:opacity 1s .2s}
-.vf i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}.vf i:nth-child(2){top:0;right:0;border-width:1px 1px 0 0}
-.vf i:nth-child(3){bottom:0;left:0;border-width:0 0 1px 1px}.vf i:nth-child(4){bottom:0;right:0;border-width:0 1px 1px 0}
-.hud{position:absolute;font:500 11px/1 Inter;letter-spacing:.18em;color:rgba(244,241,234,.6);font-variant-numeric:tabular-nums;opacity:0;transition:opacity 1s .4s}
-.hud.tl{top:16px;left:20px;display:flex;align-items:center;gap:8px}
-.hud.tr{top:16px;right:20px}
-.hud.bl{bottom:16px;left:20px}
-.hud.br{bottom:16px;right:20px}
-.rec-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:blink 1.2s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-body.loaded .vf i, body.loaded .hud{opacity:1}
-@media(max-width:720px){.hud.bl,.hud.br,.hud.tr{display:none}.vf{inset:80px 14px 14px}}
 
 .hero-content{position:relative;z-index:3;max-width:1100px}
 .hero h1{font-size:clamp(52px,10.5vw,168px);line-height:.92;font-weight:600;letter-spacing:-.045em;margin:22px 0 28px}
@@ -236,10 +224,9 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 .agency-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--ax,80%) 50%,rgba(214,182,128,.16),transparent 60%);opacity:0;transition:opacity .5s}
 .agency-card:hover{border-color:rgba(214,182,128,.45)}
 .agency-card:hover::before{opacity:1}
-.ag-logo{flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0b;font-family:'Instrument Serif',serif;font-size:34px;box-shadow:0 0 0 6px rgba(214,182,128,.1);transition:transform .8s var(--ease)}
+.ag-logo{flex:none;width:112px;height:112px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 6px rgba(214,182,128,.1),0 20px 40px -20px rgba(0,0,0,.8);transition:transform .8s var(--ease)}
 .ag-logo img{width:100%;height:100%;object-fit:cover}
-.agency-card:hover .ag-logo{transform:rotate(-12deg) scale(1.06)}
+.agency-card:hover .ag-logo{transform:rotate(-6deg) scale(1.05)}
 .ag-text{flex:1}
 .ag-text h3{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.04em;margin:8px 0 6px}
 .ag-sub{color:var(--muted);font-size:15px}
@@ -263,6 +250,26 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
   color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.14);user-select:none;transform:translateY(var(--fy,0));transition:transform .1s linear}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-width:1280px;margin:0 auto}
 .foot a:hover{color:var(--text)}
+
+/* ---------- phones ---------- */
+@media(max-width:720px){
+  .grain{animation:none;opacity:.05}
+  .orb{filter:blur(60px)}
+  .hero{padding:110px 20px 120px}
+  .hero h1{margin:18px 0 22px}
+  .hero-cta{flex-direction:column;align-items:center;margin-top:36px}
+  .hero-cta .btn{width:100%;max-width:300px;justify-content:center}
+  .marquee{padding:22px 0}.marquee::before,.marquee::after{width:40px}
+  #works{padding:40px 0 100px}#process{padding:100px 0}
+  .sec-head{margin-bottom:48px}
+  .contact-btns{flex-direction:column;align-items:center}
+  .contact-btns .btn{width:100%;max-width:300px;justify-content:center}
+  .mail-line{font-size:14px;word-break:break-all}
+  #contact{padding-top:110px}
+  .footer-name{margin-top:80px}
+  .foot{flex-direction:column;text-align:center;gap:10px}
+  .ag-logo{width:88px;height:88px;border-radius:20px}
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -300,13 +307,6 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 
 <header id="top" class="hero">
   <div class="hero-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="spot"></div></div>
-  <div class="vf" aria-hidden="true">
-    <i></i><i></i><i></i><i></i>
-    <div class="hud tl"><span class="rec-dot"></span>REC&nbsp;&nbsp;<span id="tc">00:00:00:00</span></div>
-    <div class="hud tr">4K · 24 FPS</div>
-    <div class="hud bl">ISO 800 · f/1.8</div>
-    <div class="hud br">16:9 → 9:16</div>
-  </div>
   <div class="hero-content">
     <p class="eyebrow fade" style="--d:200ms">Video Editor — Luxury Content</p>
     <h1 class="split" id="heroTitle" style="--d:300ms">Jay Pratap<br><em>Sikarwar.</em></h1>
@@ -355,9 +355,7 @@ body.loaded .hero .fade, .fade.in{opacity:1;transform:none}
 <section id="agency">
   <div class="wrap">
     <a href="https://www.instagram.com/minaanjamedia/" target="_blank" rel="noopener noreferrer" class="agency-card fade" data-cursor="Visit">
-      <!-- To use the real logo: put the file in this folder as agency-logo.png and replace the <span>MM</span> below with
-           <img src="agency-logo.png" alt="Minaanja Media logo"> -->
-      <div class="ag-logo"><span>MM</span></div>
+      <div class="ag-logo"><img src="agency-logo.jpg" alt="Minaanja Media logo" width="400" height="400" loading="lazy"></div>
       <div class="ag-text">
         <p class="eyebrow">Currently working with</p>
         <h3>Minaanja Media</h3>
@@ -514,12 +512,7 @@ else {
   requestAnimationFrame(step);
 }
 
-/* ---------- timecode + local time ---------- */
-const tcEl = $('#tc'), tStart = performance.now();
-setInterval(() => {
-  const f = Math.floor((performance.now() - tStart) / (1000 / 24));
-  tcEl.textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
-}, 1000 / 24);
+/* ---------- local time ---------- */
 const lt = $('#localTime');
 const showTime = () => { lt.textContent = 'India · ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }) + ' IST'; };
 showTime(); setInterval(showTime, 30000);
